@@ -1,5 +1,6 @@
 <template>
   <div class="playground">
+    <LotusLogo></LotusLogo>
     <h1 class="pg-head">Eleos - Positivity System</h1>
     <textarea
       placeholder="Write something positive..."
@@ -15,6 +16,7 @@
 <script setup>
 import { ref,watch } from "vue";
 import LoadingWheel from '../components/LoadingWheel.vue'
+import LotusLogo from '../components/LotusLogo.vue'
 const postTextArea = ref("");
 const showLoadingWheel = ref(false);
 const sentimentResponse = ref("");
@@ -29,9 +31,8 @@ watch(postTextArea, ()=>{
             method: 'POST',
             body: JSON.stringify({text: postTextArea.value})
         });
-        sentimentResponse.value = await res.json();
+        sentimentResponse.value = res;
         showLoadingWheel.value = false;
-
     }, 1500)
 })
 
