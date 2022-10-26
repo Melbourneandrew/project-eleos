@@ -44,15 +44,17 @@ watch(postTextArea, ()=>{
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding-top: 20px;
 }
 .pg-head{
     color: white;
     font-size: 40px;
+    padding-inline: 20px;
 }
 .post-textarea {
   width: 60%;
   height: 150px;
-  font-size: 20px;
+  font-size: 25px;
   padding: 15px;
   border-radius: 10px;
   resize: none;
@@ -61,6 +63,12 @@ watch(postTextArea, ()=>{
 
 .sentiment{
     color: white;
-    font-size: 20px;
+    font-size: 25px;
+    text-align: center;
+}
+@media only screen and (max-width: 600px) {
+  .post-textarea{
+    width: 80%;
+  }
 }
 </style>
