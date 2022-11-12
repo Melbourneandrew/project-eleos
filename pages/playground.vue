@@ -8,7 +8,7 @@
       class="post-textarea"
       v-model="postTextArea"
     ></textarea>
-    <p class="sentiment">{{sentimentResponse}}</p>
+    <pre class="sentiment">{{sentimentResponses}}</pre>
     <LoadingWheel v-if="showLoadingWheel"></LoadingWheel>
   </div>
 </template>
@@ -19,7 +19,7 @@ import LoadingWheel from '../components/LoadingWheel.vue'
 import LotusLogo from '../components/LotusLogo.vue'
 const postTextArea = ref("");
 const showLoadingWheel = ref(false);
-const sentimentResponse = ref("");
+const sentimentResponses = ref("");
 var timer;
 watch(postTextArea, ()=>{
     clearTimeout(timer);
@@ -27,14 +27,18 @@ watch(postTextArea, ()=>{
     timer = setTimeout(async ()=>{
         console.log("Posting for analysis")
         showLoadingWheel.value = true;
-        let res = await $fetch('https://eleos-service-wxxd2b4cca-uc.a.run.app', {
+        let res = await $fetch('https://eleos-service-dev-wxxd2b4cca-uc.a.run.app', {
             method: 'POST',
             body: JSON.stringify({text: postTextArea.value})
         });
-        sentimentResponse.value = res;
+        console.log(res);
+        let resJson = JSON.stringify(res,undefined,2)
+        resJson = resJson.slice(1,resJson.length-1)
+        sentimentResponses.value = resJson;
         showLoadingWheel.value = false;
     }, 1500)
 })
+
 
 </script>
 <style scoped>
@@ -63,8 +67,8 @@ watch(postTextArea, ()=>{
 
 .sentiment{
     color: white;
-    font-size: 25px;
-    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
 }
 @media only screen and (max-width: 600px) {
   .post-textarea{

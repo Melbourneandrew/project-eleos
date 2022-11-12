@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-
+navigateTo("/playground")
 </script>
 <style scoped>
 
