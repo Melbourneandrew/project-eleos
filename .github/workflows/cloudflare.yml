@@ -20,4 +20,4 @@ jobs:
         working-directory: edge
       - run: npm run check:runtime
         working-directory: edge
-      - run: npm run build
+      - run: npm run check:browser
