@@ -1,11 +1,15 @@
 <template>
   <div>
-    <NuxtPage />
+    <Playground />
   </div>
 </template>
 
+<script setup>
+import Playground from "./pages/playground.vue";
+</script>
+
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Fredoka&display=swap");
+@import "./web/fredoka/font.css";
 * {
   font-family: "Fredoka", sans-serif;
 }
