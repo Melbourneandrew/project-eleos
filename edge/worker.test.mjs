@@ -16,3 +16,7 @@ test('refuses invalid inputs and stops before analysis at the shared budget',asy
  const env={RATE:{limit:async()=>({success:true})},BUDGET:{prepare:()=>({bind:()=>({run:async()=>({meta:{changes:0}})})})},DAILY_LIMIT:'100'}
  assert.equal((await call('example',env)).status,429)
 })
+test('gateway strips caller-supplied internal credentials and preserves the social URL',async()=>{
+ const res=await worker.fetch(new Request('https://eleos.test/u/test',{headers:{'x-eleos-service':'fake',authorization:'Bearer fake'}}),{ENVIRONMENT:'production',SOCIAL_KEY:'server-side',SOCIAL:{fetch:async r=>new Response([r.url,r.headers.get('x-eleos-service'),r.headers.get('authorization')].join('|'))}})
+ assert.equal(await res.text(),'https://eleos.test/u/test|server-side|')
+})
