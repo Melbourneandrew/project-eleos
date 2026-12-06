@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import worker,{analyze} from './worker.mjs'
+import {Effect} from 'effect'
+import worker from './runtime/index.ts'
+import {analyze as classify} from './runtime/analysis.ts'
+const analyze=(...args)=>Effect.runPromise(classify(...args))
 test('classifies both results and rejects missing moderation',async()=>{
  const ai={run:async model=>model.includes('distil')?[{label:'POSITIVE',score:.91}]:{response:'safe'}}
  assert.deepEqual(await analyze('sunshine',ai),{sentiment:'Positive',flagged:false})

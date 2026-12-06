@@ -1,6 +1,6 @@
 {
   "name": "eleos-playground",
-  "main": "edge/worker.mjs",
+  "main": "edge/runtime/index.ts",
   "compatibility_date": "2026-11-17",
   "workers_dev": false,
   "preview_urls": false,

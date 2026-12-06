@@ -16,5 +16,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - run: npm ci --ignore-scripts
+        working-directory: edge
+      - run: npm run check:runtime
+        working-directory: edge
       - run: npm run build
