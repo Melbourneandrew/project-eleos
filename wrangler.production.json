@@ -40,5 +40,11 @@
   "vars": {
     "ENVIRONMENT": "production",
     "DAILY_LIMIT": "100"
-  }
+  },
+  "services": [
+    {
+      "binding": "SOCIAL",
+      "service": "eleos-social-app"
+    }
+  ]
 }

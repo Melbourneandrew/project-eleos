@@ -35,5 +35,11 @@
   "vars": {
     "ENVIRONMENT": "staging",
     "DAILY_LIMIT": "30"
-  }
+  },
+  "services": [
+    {
+      "binding": "SOCIAL",
+      "service": "eleos-social-app-staging"
+    }
+  ]
 }

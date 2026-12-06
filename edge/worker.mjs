@@ -25,9 +25,16 @@ export default {async fetch(req,env){
    return json(await analyze(text,env.AI))
   }catch{return json({error:'Analysis unavailable'},503)}
  }
+ const playground=['/playground','/playground/'].includes(u.pathname)||u.pathname.startsWith('/playground-assets/')
+ if(!playground){
+  const headers=new Headers(req.headers);headers.delete('x-eleos-service');headers.delete('authorization')
+  if(env.ENVIRONMENT==='staging')headers.set('authorization','Bearer '+env.SOCIAL_KEY)
+  else headers.set('x-eleos-service',env.SOCIAL_KEY)
+  return env.SOCIAL.fetch(new Request(req,{headers}))
+ }
  if(!['GET','HEAD'].includes(req.method))return json({error:'Method not allowed'},405)
  if(u.pathname==='/'||u.pathname==='/playground'||u.pathname==='/playground/')u.pathname='/index.html'
- if(u.pathname!=='/index.html'&&!u.pathname.startsWith('/assets/'))return json({error:'Not found'},404)
+ if(u.pathname!=='/index.html'&&!u.pathname.startsWith('/playground-assets/'))return json({error:'Not found'},404)
  const r=await env.ASSETS.fetch(new Request(u,req));const h=new Headers(r.headers)
  h.set('content-security-policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
  h.set('referrer-policy','no-referrer');h.set('x-content-type-options','nosniff');return new Response(r.body,{status:r.status,headers:h})
