@@ -16,9 +16,9 @@
     "eslint-config-prettier": "10.1.9"
   },
   "scripts": {
-    "format": "prettier --write runtime",
-    "format:check": "prettier --check runtime",
-    "lint": "eslint runtime --max-warnings 0",
+    "format": "prettier --config .prettierrc.json --write runtime worker.test.mjs eslint.config.mjs tsconfig.worker.json",
+    "format:check": "prettier --config .prettierrc.json --check runtime worker.test.mjs eslint.config.mjs tsconfig.worker.json",
+    "lint": "eslint runtime worker.test.mjs --max-warnings 0",
     "typecheck": "tsc -p tsconfig.worker.json",
     "test:runtime": "tsx --test worker.test.mjs",
     "check:runtime": "npm run format:check && npm run lint && npm run typecheck && npm run test:runtime"
